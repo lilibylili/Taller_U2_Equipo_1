@@ -21,6 +21,6 @@ npm run lint
 |---|---|---|---|
 | Liliana Averos | `@lilibylili` | `ProductCard` y `src/data/products.js` | `taller/product-card` |
 | Camila Perrazo | `@CamilaPerrazo` | `CategoryFilter` y `SearchBox` | `taller/category-filter` |
-| Rashell Pinos | `@rashell-pinos` | `Header`, `OrderSummary`, `Section` y `Footer` | `taller/order-summary` |
+| Rashell Pinos | `@rashellpinos` | `Header`, `OrderSummary`, `Section` y `Footer` | `taller/order-summary` |
 
 Consulta [`MAPA_FIGMA.md`](./MAPA_FIGMA.md) para el detalle completo de props, estado, estilos y revisión con los 8 criterios.

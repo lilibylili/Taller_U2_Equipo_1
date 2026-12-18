@@ -19,13 +19,13 @@ Una fila por componente de React. Lo que se repite en Figma (◇ componente con 
 
 | Componente de Figma (capa) | Componente de React | Props (nombre: tipo) | ¿`children`? | ¿Se repite? | Dueño (integrante) |
 |---|---|---|---|---|---|
-| `Header` | `Header` | `orderCount: number` | No | No | Rashell Pinos (`@rashell-pinos`) |
-| `Section` (Beneficios / Catálogo / Pedido) | `Section` | `title: string`, `subtitle?: string`, `id?: string`, `children: ReactNode` | Sí | Sí (≥ 2 usos) | Rashell Pinos (`@rashell-pinos`) |
+| `Header` | `Header` | `orderCount: number` | No | No | Rashell Pinos (`@rashellpinos`) |
+| `Section` (Beneficios / Catálogo / Pedido) | `Section` | `title: string`, `subtitle?: string`, `id?: string`, `children: ReactNode` | Sí | Sí (≥ 2 usos) | Rashell Pinos (`@rashellpinos`) |
 | `CategoryFilter` | `CategoryFilter` | `categories: string[]`, `selectedCategory: string`, `onSelectCategory: function` | No | No | Camila Perrazo (`@CamilaPerrazo`) |
 | `SearchBox` | `SearchBox` | `value: string`, `onChange: function` | No | No | Camila Perrazo (`@CamilaPerrazo`) |
 | `ProductCard` | `ProductCard` | `product: object`, `onAdd: function` | No | Sí (6+ instancias) | Liliana Averos (`@lilibylili`) |
-| `OrderSummary` | `OrderSummary` | `items: array`, `onRemove: function`, `onClear: function` | No | No | Rashell Pinos (`@rashell-pinos`) |
-| `Footer` | `Footer` | Ninguna | No | No | Rashell Pinos (`@rashell-pinos`) |
+| `OrderSummary` | `OrderSummary` | `items: array`, `onRemove: function`, `onClear: function` | No | No | Rashell Pinos (`@rashellpinos`) |
+| `Footer` | `Footer` | Ninguna | No | No | Rashell Pinos (`@rashellpinos`) |
 
 ## 3. Datos y acción principal
 
