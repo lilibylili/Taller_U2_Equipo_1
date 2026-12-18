@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { CATEGORIES, products } from "./data/products.js";
+import ProductCard from "./components/ProductCard.jsx";
 import styles from "./App.module.css";
 
 const STORAGE_KEY = "liracam_order_v1";
@@ -132,31 +133,20 @@ const App = () => {
         </div>
 
         {/* TODO (rama taller/order-summary): Envolver con <Section title="Catálogo de productos"> */}
-        {/* TODO (rama taller/product-card): Renderizar visibleProducts.map((product) => <ProductCard key={product.id} product={product} onAdd={handleAddToOrder} />) */}
-        <section aria-label="Catálogo base">
+        <section aria-label="Catálogo de productos">
           <h2 className={styles.sectionTitle}>
             Catálogo de productos ({visibleProducts.length})
           </h2>
           {visibleProducts.length > 0 ? (
-            <ul className={styles.baseList}>
+            <div className={styles.catalogGrid}>
               {visibleProducts.map((product) => (
-                <li key={product.id} className={styles.baseItem}>
-                  <span>
-                    {product.name} — ${product.price.toFixed(2)}
-                    {!product.inStock ? " (Agotado)" : ""}
-                  </span>
-                  <button
-                    type="button"
-                    className={styles.addButton}
-                    onClick={() => handleAddToOrder(product)}
-                    disabled={!product.inStock}
-                    aria-label={`Agregar ${product.name} al pedido`}
-                  >
-                    {product.inStock ? "Agregar" : "Agotado"}
-                  </button>
-                </li>
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  onAdd={handleAddToOrder}
+                />
               ))}
-            </ul>
+            </div>
           ) : (
             <p>Sin resultados para los filtros actuales.</p>
           )}
