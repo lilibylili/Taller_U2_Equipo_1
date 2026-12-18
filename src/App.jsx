@@ -3,6 +3,10 @@ import { CATEGORIES, products } from "./data/products.js";
 import ProductCard from "./components/ProductCard.jsx";
 import CategoryFilter from "./components/CategoryFilter.jsx";
 import SearchBox from "./components/SearchBox.jsx";
+import Header from "./components/Header.jsx";
+import Section from "./components/Section.jsx";
+import OrderSummary from "./components/OrderSummary.jsx";
+import Footer from "./components/Footer.jsx";
 import styles from "./App.module.css";
 
 const STORAGE_KEY = "liracam_order_v1";
@@ -97,15 +101,7 @@ const App = () => {
 
   return (
     <div className={styles.app}>
-      {/* TODO (rama taller/order-summary): Reemplazar por <Header orderCount={orderCount} /> */}
-      <header className={styles.baseHeader}>
-        <div className={styles.baseHeaderInner}>
-          <span className={styles.brand}>LIRACAM</span>
-          <p className={styles.orderBadge} aria-live="polite">
-            Pedido: {orderCount}
-          </p>
-        </div>
-      </header>
+      <Header orderCount={orderCount} />
 
       <main>
         <div className={styles.intro}>
@@ -131,11 +127,11 @@ const App = () => {
           <SearchBox value={searchQuery} onChange={setSearchQuery} />
         </div>
 
-        {/* TODO (rama taller/order-summary): Envolver con <Section title="Catálogo de productos"> */}
-        <section aria-label="Catálogo de productos">
-          <h2 className={styles.sectionTitle}>
-            Catálogo de productos ({visibleProducts.length})
-          </h2>
+        <Section
+          id="catalogo"
+          title={`Catálogo de productos (${visibleProducts.length})`}
+          subtitle="Snacks saludables, bebidas ancestrales y repostería artesanal de la sierra ecuatoriana."
+        >
           {visibleProducts.length === 0 ? (
             <div
               className={styles.emptyState}
@@ -170,48 +166,22 @@ const App = () => {
               ))}
             </div>
           )}
-        </section>
+        </Section>
 
-        {/* TODO (rama taller/order-summary): Reemplazar por <Section title="Tu pedido"><OrderSummary items={order} onRemove={handleRemoveFromOrder} onClear={handleClearOrder} /></Section> */}
-        <section aria-label="Resumen base del pedido" className={styles.orderBox}>
-          <h2 className={styles.sectionTitle}>Tu pedido</h2>
-          {order.length > 0 ? (
-            <>
-              <ul className={styles.baseList}>
-                {order.map(({ product, quantity }) => (
-                  <li key={product.id} className={styles.baseItem}>
-                    <span>
-                      {product.name} × {quantity}
-                    </span>
-                    <button
-                      type="button"
-                      className={styles.resetButton}
-                      onClick={() => handleRemoveFromOrder(product.id)}
-                      aria-label={`Quitar una unidad de ${product.name}`}
-                    >
-                      Quitar 1
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <button
-                type="button"
-                className={styles.resetButton}
-                onClick={handleClearOrder}
-              >
-                Vaciar pedido
-              </button>
-            </>
-          ) : (
-            <p>Tu pedido está vacío.</p>
-          )}
-        </section>
+        <Section
+          id="pedido"
+          title="Tu pedido"
+          subtitle="Revisa los productos agregados antes de confirmar tu orden."
+        >
+          <OrderSummary
+            items={order}
+            onRemove={handleRemoveFromOrder}
+            onClear={handleClearOrder}
+          />
+        </Section>
       </main>
 
-      {/* TODO (rama taller/order-summary): Reemplazar por <Footer /> */}
-      <footer className={styles.baseFooter}>
-        <p>LIRACAM · Equipo 1 (G1U1) · Unidad 2: React</p>
-      </footer>
+      <Footer />
     </div>
   );
 };

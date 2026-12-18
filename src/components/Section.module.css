@@ -1,0 +1,32 @@
+.section {
+  margin-top: var(--space-xl);
+  scroll-margin-top: 5.5rem;
+}
+
+.section:first-of-type {
+  margin-top: var(--space-lg);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.title {
+  color: var(--color-brand);
+  font-size: clamp(1.3rem, 2.5vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.subtitle {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  max-width: 48rem;
+}
+
+.content {
+  width: 100%;
+}
