@@ -1,0 +1,140 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.baseHeader {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.baseHeaderInner {
+  max-width: 72rem;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-brand);
+  letter-spacing: 0.04em;
+}
+
+.orderBadge {
+  background-color: var(--color-brand-soft);
+  color: var(--color-brand-hover);
+  font-weight: 700;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-pill);
+}
+
+.intro {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  box-shadow: var(--shadow);
+}
+
+.title {
+  color: var(--color-brand);
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  margin-bottom: var(--space-sm);
+}
+
+.subtitle {
+  color: var(--color-muted);
+}
+
+.slotNotice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.slotActions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.sectionTitle {
+  color: var(--color-brand);
+  font-size: 1.4rem;
+  margin-bottom: var(--space-md);
+}
+
+.baseList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.baseItem {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.addButton {
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+}
+
+.addButton:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+
+.addButton:disabled {
+  background-color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+.resetButton {
+  border: 1px solid var(--color-brand);
+  color: var(--color-brand);
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+}
+
+.resetButton:hover {
+  background-color: var(--color-brand);
+  color: var(--color-surface);
+}
+
+.orderBox {
+  margin-top: var(--space-xl);
+}
+
+.baseFooter {
+  background-color: var(--color-footer);
+  color: var(--color-footer-text);
+  padding: var(--space-lg);
+  text-align: center;
+  margin-top: auto;
+}

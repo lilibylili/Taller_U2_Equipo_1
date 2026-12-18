@@ -1,0 +1,106 @@
+:root {
+  /* Paleta de marca LIRACAM (contraste WCAG AA >= 4.5:1 verificado) */
+  --color-bg: #F5F5F0;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #ECEAE4;
+  --color-brand: #4E6E2E;
+  --color-brand-hover: #3D5724;
+  --color-brand-soft: #EDF2E8;
+  --color-accent: #9A5520;
+  --color-accent-hover: #7D4418;
+  --color-accent-soft: #FAF0E8;
+  --color-footer: #22313F;
+  --color-footer-text: #ECEFF1;
+  --color-footer-muted: #CFD8DC;
+  --color-text: #1F2933;
+  --color-muted: #52606D;
+  --color-border: #D9E2EC;
+  --color-focus: #1D4E89;
+
+  /* Tipografía y espaciado */
+  --font-body: system-ui, "Segoe UI", Roboto, sans-serif;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --radius: 1rem;
+  --radius-pill: 9999px;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.08);
+
+  font-family: var(--font-body);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: var(--space-lg) var(--space-lg) var(--space-xl);
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
