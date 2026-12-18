@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { CATEGORIES, products } from "./data/products.js";
 import ProductCard from "./components/ProductCard.jsx";
+import CategoryFilter from "./components/CategoryFilter.jsx";
+import SearchBox from "./components/SearchBox.jsx";
 import styles from "./App.module.css";
 
 const STORAGE_KEY = "liracam_order_v1";
@@ -88,6 +90,11 @@ const App = () => {
     setOrder([]);
   };
 
+  const handleResetFilters = () => {
+    setCategory("Todos");
+    setSearchQuery("");
+  };
+
   return (
     <div className={styles.app}>
       {/* TODO (rama taller/order-summary): Reemplazar por <Header orderCount={orderCount} /> */}
@@ -111,25 +118,17 @@ const App = () => {
           </p>
         </div>
 
-        {/* TODO (rama taller/category-filter): Integrar <CategoryFilter categories={CATEGORIES} selectedCategory={category} onSelectCategory={setCategory} /> y <SearchBox value={searchQuery} onChange={setSearchQuery} /> */}
-        <div className={styles.slotNotice}>
-          <p>
-            Categorías disponibles ({CATEGORIES.length}):{" "}
-            <strong>{category}</strong>
-            {searchQuery !== "" ? ` · Búsqueda: "${searchQuery}"` : ""}
-          </p>
-          <div className={styles.slotActions}>
-            <button
-              type="button"
-              className={styles.resetButton}
-              onClick={() => {
-                setCategory("Todos");
-                setSearchQuery("");
-              }}
-            >
-              Restablecer filtros
-            </button>
-          </div>
+        <div
+          className={styles.controlsBar}
+          role="search"
+          aria-label="Filtrar y buscar productos"
+        >
+          <CategoryFilter
+            categories={CATEGORIES}
+            selectedCategory={category}
+            onSelectCategory={setCategory}
+          />
+          <SearchBox value={searchQuery} onChange={setSearchQuery} />
         </div>
 
         {/* TODO (rama taller/order-summary): Envolver con <Section title="Catálogo de productos"> */}
@@ -137,7 +136,30 @@ const App = () => {
           <h2 className={styles.sectionTitle}>
             Catálogo de productos ({visibleProducts.length})
           </h2>
-          {visibleProducts.length > 0 ? (
+          {visibleProducts.length === 0 ? (
+            <div
+              className={styles.emptyState}
+              role="status"
+              aria-live="polite"
+            >
+              <h3 className={styles.emptyTitle}>Sin resultados</h3>
+              <p className={styles.emptyText}>
+                No encontramos productos que coincidan con la categoría{" "}
+                <strong>{category}</strong>
+                {searchQuery.trim() !== ""
+                  ? ` y la búsqueda "${searchQuery.trim()}"`
+                  : ""}
+                .
+              </p>
+              <button
+                type="button"
+                className={styles.resetButton}
+                onClick={handleResetFilters}
+              >
+                Restablecer filtros
+              </button>
+            </div>
+          ) : (
             <div className={styles.catalogGrid}>
               {visibleProducts.map((product) => (
                 <ProductCard
@@ -147,8 +169,6 @@ const App = () => {
                 />
               ))}
             </div>
-          ) : (
-            <p>Sin resultados para los filtros actuales.</p>
           )}
         </section>
 
