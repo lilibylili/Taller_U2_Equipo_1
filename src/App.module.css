@@ -77,6 +77,12 @@
   margin-bottom: var(--space-md);
 }
 
+.catalogGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: var(--space-lg);
+}
+
 .baseList {
   list-style: none;
   padding: 0;
